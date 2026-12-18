@@ -1,0 +1,36 @@
+const glyphs={
+ exit:'M16 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M3 5v15h5M7 11l2-3 5 1-3 5 4 2 1 5M12 13l-3 4H6m8-8 3 3h4',
+ play:'M7 4l12 8-12 8z',
+ next:'M3 12h17m-7-7 7 7-7 7',
+ arrow:'M8 4l8 8-8 8',
+ chevron:'M5 6l6 6-6 6m8-12 6 6-6 6',
+ back:'M20 12H4m7 7-7-7 7-7',
+ close:'M5 5l14 14M5 19 19 5',
+ music:'M8 17V6l12-3v12M8 9l12-3M8 17c0-3-6-2-6 1s6 2 6-1m12-2c0-3-6-2-6 1s6 2 6-1',
+ audio:'M3 9v6h4l5 4V5L7 9ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
+ mute:'M3 9v6h4l5 4V5L7 9ZM16 9l6 6m0-6-6 6',
+ settings:'M4 6h8m4 0h4M4 12h3m4 0h9M4 18h9m4 0h3M12 4v4m-5 2v4m6 2v4',
+ full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
+ photo:'M3 7h4l2-3h6l2 3h4v13H3zM8 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+ rotate:'M7 6c3-1 7-1 10 0 6 2 6 8-3 9M7 6c-7 2-7 7 0 9l3 1m-3-4 3 4-5 2M12 3v6m0 9v3',
+ view:'M3 12q9-13 18 0-9 13-18 0zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+ flag:'M5 21V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0m4-11v10m6-8v10M5 9q4-3 8 0t7 0',
+ tool:'M13 5l-1 4-9 9 3 3 9-9 4-1 2-5-4 3-2-2 3-4z',
+ award:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10',
+ auto:'M4 17v-6l3-6h10l3 6v6M3 11h18M7 14h2m6 0h2M4 17h16m-15 0v2m14-2v2',
+ pause:'M7 5h2v14H7zm8 0h2v14h-2z',
+ speed:'M4 18a9 9 0 1 1 16 0M12 14l4-6M6 10l1 1m4-5v1m7 6h1M10 15a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ reset:'M4 10V4m0 6h6M4 10a8 8 0 1 1 1 7',
+ bolt:'M13 2 4 14h7l-1 8 10-13h-7z',
+ cone:'M2 21h20M6 19l5-16h2l5 16M9 10h6M7.5 14h9',
+ book:'M5 3h14v18H5zM9 7h6m-6 4h6m-6 4h4',
+ clock:'M4 14a8 8 0 1 1 16 0 8 8 0 1 1-16 0M12 10v4l3 2M10 2h4m4 5 2-2',
+ tick:'M3 12l6 6L21 6',
+ info:'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M12 11v5m0-9v.4',
+ save:'M12 3v13m-6-6 6 6 6-6M4 16v5h16v-5',
+ wheel:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0m8 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M3 11l7 1m11-1-7 1m-2 2v7',
+ skip:'M4 5l10 7-10 7zm14 0v14'
+}
+export function icon(k){
+ return '<svg viewBox="0 0 24 24" stroke="currentColor" fill="'+(['play','pause','bolt'].includes(k)?'currentColor':'none')+'" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyphs[k]+'"/></svg>'
+}

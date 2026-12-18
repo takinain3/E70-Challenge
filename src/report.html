@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E70 升级标定 · 26.3-D2</title>
+<style>
+*{box-sizing:border-box}body{--blue:#154cd0;--gray:#52647b;--green:#027555;--ink:#0f223d;margin:0;background:#f2f5fa;color:var(--ink);font:15px/1.56 Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:linear-gradient(108deg,#0c1936,#15347a 82%,#2053b8);color:white}main,.wrap{width:min(1250px,94%);margin:auto}
+.wrap{display:flex;align-items:center;gap:26px;padding:28px 0}.brand{font:italic 900 50px/1 Arial;color:#dfff40;letter-spacing:-3px}
+h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:21px}h3{font-size:17px;color:#123876}header p{color:#c5d6fe;font-size:14px}
+.wrap a{color:#eff6ff;margin-left:auto;text-decoration:none}main{padding:20px 0 46px}section,details{border:1px solid #d6dfed;border-radius:12px;background:white;padding:20px 24px;margin-bottom:16px}
+small,p{color:var(--gray)}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex h2,.flex h3{margin-right:auto}
+button,select{border:1px solid #c7d3e6;background:white;border-radius:6px;color:var(--ink);padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button:focus-visible,select:focus{border-color:var(--blue);outline:1px solid var(--blue)}
+button.active,.go{background:var(--blue);border-color:var(--blue);color:white}
+button[disabled]{opacity:.4;pointer-events:none}
+#filters{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:14px 0 12px}
+#filters label{font-size:13px;color:var(--gray);min-width:0}select{display:block;width:100%;margin-top:3px;padding:8px 3px;background:#f7f9fd}
+.stage{display:grid;grid-template-columns:1fr 1.06fr;gap:16px}.stage section{min-width:0}
+#plot{display:block;width:100%;height:249px;cursor:crosshair}
+.legend{font-size:13px;color:var(--gray)}.legend b{font-size:16px}
+.sel{color:#c74504}.orig{color:#006d54}.all{color:var(--blue)}
+#chosen{background:#102445;color:white;border:0}
+#chosen h2{font-size:18px}#chosen p{color:#d6e1fa;font-size:14px;margin-top:9px}
+#chosen small{color:#aabcdd}
+#chosen .badge{font:bold italic 20px 'Bahnschrift',monospace;color:#dfff40}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:13px 0 3px}
+.numbers div{display:flex;flex-direction:column;gap:2px}
+.numbers b{font:700 23px/1.17 'Bahnschrift',Arial,sans-serif}
+.numbers strong{color:#b0c4e5;font-size:13px;font-weight:400}
+.numbers .gain{color:#7beabf}.numbers .loss{color:#ffb483}
+#chosen .heat{margin-top:9px;padding-top:9px;border-top:1px solid #435575;color:#d6e1fa;font-size:13px}
+.table{max-width:100%;overflow:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid #dce5f1;padding:9px 10px}th{background:#eef4ff;font-size:13px;color:var(--gray)}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:700}
+#results tbody tr{cursor:pointer}#results tbody tr:hover{background:#f1f6ff}
+#results tbody tr.picked{background:#dceaff;color:#123fa8}
+#results td button{font:700 14px monospace;color:var(--blue);padding:3px 7px}
+#results .flex label{display:flex;gap:8px;align-items:center}#results select{width:170px}
+#page{margin-right:auto}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:19px;font-weight:700}details p{margin:9px 0 12px;max-width:95ch}
+details h3{margin-top:17px}details li{margin:.51em 0;max-width:95ch}code{font:13px monospace}
+footer{color:var(--gray);font-size:13px;padding:4px 8px}
+@media(max-width:970px){#filters{grid-template-columns:repeat(4,1fr)}section,details{padding:16px}.stage{grid-template-columns:1fr 1.1fr}.numbers b{font-size:20px}#plot{height:270px}}
+@media(max-width:740px){main,.wrap{width:94%}.wrap{padding:20px 0;gap:13px;flex-wrap:wrap}.brand{font-size:34px}h1{font-size:22px}.wrap a{display:none}#filters{grid-template-columns:repeat(2,1fr)}.stage{display:flex;flex-direction:column-reverse;gap:0}.numbers b{font-size:19px}.numbers{gap:9px}#plot{height:225px}header p{font-size:12px}button{font-size:13px;padding:8px}.flex{gap:6px}#results .flex label{width:100%}td,th{padding:8px}#chosen h2{font-size:16px}#results th:first-child,#results td:first-child{position:sticky;left:0;background:#f0f5fd}}
+</style></head>
+<body><header><div class="wrap"><div class="brand">E70</div><div><h1>升级标定与配件对照</h1><p>兴冀电车队　/　26.3-D2　·　2,187 套配置　·　8,748 次托管模拟</p></div><a href="#reference">查看参数来源 ↓</a></div></header>
+<main>
+<section><div class="flex"><h2>选择要比较的方案</h2><button data-preset="-1" class="active">全部组合</button><button data-preset="0">只改电机</button><button data-preset="4">只改空套</button><button data-preset="5">只改轮胎</button><button data-preset="7">恢复原厂</button></div>
+<div id="filters"></div>
+<p>筛选后默认选中排序第一的方案。点击图中的点或表中配置，可以和原厂逐项比较。所有数字均为游戏模拟，不能用于实车改装。</p></section>
+<div class="stage">
+<section><div class="flex"><h3>22 km 用时与能耗</h3><div class="legend"><b class="all">●</b> 候选　<b class="orig">◆</b> 原厂　<b class="sel">◎</b> 当前</div></div>
+<canvas id="plot" aria-label="散点图，横轴为修正能耗，纵轴为耐久时间"></canvas>
+<p class="legend">越靠左越省电，越靠下越快。能耗较低也可能是因为跑得慢。</p></section>
+<section id="chosen" aria-live="polite"></section>
+</div>
+<section id="results"><div class="flex"><h2 id="count"></h2><label>排序<select id="order"><option value="points">动态总分最高</option><option value="sprint">直线最快</option><option value="skid">八字最快</option><option value="autox">高速避障最快</option><option value="end">耐久最快</option><option value="energy">修正能耗最低</option><option value="mass">整车最轻</option></select></label></div>
+<div class="table"><table><thead><tr><th>配置</th><th>车重 kg</th><th>直线 s</th><th>八字 s</th><th>避障 s</th><th>耐久 s</th><th>修正 kWh</th><th>效率分</th><th>动态总分</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="flex"><span id="page"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+<p style="margin-top:12px">配置码依次是驱动、配电、电控、车架、空套、轮胎、悬架。0、1、2 对应车库三行。动态总分满分 675，未计静态评审。时间保留毫秒用于复现，不能据此判断实车的微小性能差异。</p></section>
+<details open id="reference"><summary>如何确定原厂车参数</summary>
+<p>按《2026 赛车信息》第 34 页，E70 使用钢管桁架、后双 EMRAX 208、不等长双 A 臂推杆悬架和 16 英寸轮胎。车重 255 kg，轴距 1.56 m，前后轮距 1.22 / 1.20 m，配重 45∶55。前一版用了较早设计稿的 265 kg 和 1.60 m，本次以当季赛车信息为准。</p>
+<p>继续采用《起步最大前馈计算》中的 80 kg 车手、270 mm 质心高和 4∶1 后桥减速比。游戏假设加上车手后配重不变，原厂起跑总重 335 kg。以 E70_1121 的转速换算系数反推，有效半径约 203 mm，与 16 英寸名义胎径一致。车辆图形为近似重建。</p>
+<p>E70 申报表的额定电压为 444.6 V，最高电压为 507.3 V。16 Ah 对应约 7.11 kWh，模拟可用量取 7.1 kWh。2026 赛规 EV2.2 的输出上限为 80 kW、500 A。游戏采用定电压近似，满功率约 180 A，先触及功率限制。</p>
+<div class="table"><table><thead><tr><th>校准项目</th><th>公告含罚时 s</th><th>原厂托管 s</th><th>误差 s</th><th>相对误差</th></tr></thead><tbody id="referenceRows"></tbody></table></div>
+<p>用本队三项公告时间校准起步驱动力与托管驾驶的过弯余量。赛道为虚拟布局，公告含罚时，不能把拟合误差解释成独立预测精度。E70 耐久获得 6 分，没有完整 22 km 时间可用。效率得分非零的 21 队，公告电耗约 2.559 至 7.540 kWh。该范围只作量级检查。</p>
+<p>赛事原始资料取自 <a href="https://site.formulastudent.cn/news/detail/288">2026 蔚来杯成绩公告</a>。分项见
+<a href="https://oss.formulastudent.cn/formula/upload/01M80KJWK2ZXW7DZTB8M8Y39AZ.pdf">直线</a>、
+<a href="https://oss.formulastudent.cn/formula/upload/01M81HBN8K468KCC2J6P35EZYT.pdf">八字</a>、
+<a href="https://oss.formulastudent.cn/formula/upload/01M81HD6GC5XVJ4YQY8EXJ9C1C.pdf">避障</a>和
+<a href="https://oss.formulastudent.cn/formula/upload/01M81HD69VRYSFAAG0NKW9K6H5.pdf">耐久</a>。</p></details>
+<details open><summary>七组改装的依据与假设</summary>
+<p>所有重量变化以原厂车为基准。表中除明确指出的原厂资料、产品规格与公开研究值外，均为可修改的游戏参数。车队没有提供这 2,187 套方案的实车测试。</p>
+<div id="components"></div>
+<h3>动力和电气</h3>
+<p><a href="https://emrax.com/wp-content/uploads/2024/02/EMRAX_208_datasheet_v1.5.pdf">EMRAX 208 HV 规格书</a>给出 150 N·m 峰值、0.01569 kg·m² 转子惯量和 0.62 N·m/A。峰值是硬件边界，游戏的三种后轴请求上限另行标定。在 444.6 V 下不直接套用 690 V 标称峰值功率。逆变效率采用 97.6% 的工况近似，铜耗按相电流平方计。</p>
+<p>三电机以吉林大学 E01 为参照。2026 赛车信息第 2 页给出 260 kg、44∶56、两台 DD5 与一台 EMRAX 228，2024 手册印刷页 45 给出前双独立和后单轴传动配限滑差速器。四电机参考 2026 年钢管车架 E13、E31 和 E09，按三车中间值设为 235 kg、49∶51，四轮独立驱动。基准质量包含整套驱动变化，其他六项的轻量化增减单独计算。</p>
+<p>小电机参考 <a href="https://doku.amk-motion.com/en/content/resources/pdf-dateien/fse/r06/motor_data_sheet_a2370dd_dd5.pdf">DD5 规格</a>，前减速比 11.5。三电机后轴参考 <a href="https://emrax.com/wp-content/uploads/2025/03/EMRAX_228_datasheet_v1.6.pdf">228 规格</a>，减速比 4.0，限滑扭矩偏置比 2.6。四电机后轮减速比 14。传动比、控制和降额参数由游戏设定，未验证实车兼容性。保留本车电池与轴距。</p>
+<p>配电盒依据 2026 E70 电控 BOM 的四块紫铜毛坯，面积合计 70,837 mm²，厚 4 mm。按 BOM 密度，毛坯合计约 2.54 kg。毛坯包含加工余料，三方案假设净材比例为 49%、44.5%、33%，另计壳体与支架的变化。<a href="https://www.copper.org/publications/pub_list/pdf/a1360.pdf">导电损耗</a>按 I²R 计算，R 包含接点、连接及铜排的等效值，尚无本车实测电阻。不同策略改变响应、控制余量、回收限值与横摆补偿，参考<a href="https://www.sciencedirect.com/science/article/abs/pii/S0921889018301970">学生方程式扭矩矢量控制试验</a>。</p>
+<h3>车架和空气动力</h3>
+<p><a href="https://repositorio.comillas.edu/xmlui/bitstream/handle/11531/104249/TFG_MedinaLazcano_Miguel_Angel_compressed.pdf?sequence=1">Comillas 的仿真研究</a>给出钢管车架约 38.5 kg、2300 N·m/°，优化单体壳约 19.78 kg、4089 N·m/°。本游戏用较保守的 12.6 kg 减重，包含安装件。单体壳不保证更轻，<a href="https://iconline.ipleiria.pt/server/api/core/bitstreams/6b982a93-174a-44a5-afb5-106c68f2ce90/content">另一设计研究</a>有补强后增重的例子。</p>
+<p>按 ½ρv² 乘以面积系数分别计算下压力和阻力，空气密度为 1.20 kg/m³。高下压力方案借用 <a href="https://scholar.tecnico.ulisboa.pt/records/nT-5u12sKlWJC05ej-ZLfBuqO2k1_s9E-Vho">FST14 实车气动测试</a>的 3.467 m²、1.661 m² 和前轴 46.2% 占比。标准与低阻方案为估算，未对 E70 做 CFD 或风洞验证。</p>
+<h3>轮胎和悬架</h3>
+<p><a href="https://www.hoosiertire.com/hubfs/2026%20Spec%20Tire%20Catalog.pdf?hsLang=en">Hoosier 目录</a>用于核对 43075 尺寸级别。摩擦系数、热容量和磨耗是游戏假设，不对应厂商测胎曲线。参考<a href="https://www.mdpi.com/2076-3417/9/24/5328">胎温模型</a>，从 28 °C 胎温与 25 °C 环境起步，根据滑动和滚动功估算发热，随车速散热。磨耗按累计做功饱和增长。温度和磨耗共同削弱抓地力，软胎连续跑的收益可能逆转。</p>
+<p>参考<a href="https://www.mdpi.com/2076-3417/11/12/5507">悬架研究</a>区分刚度与阻尼。纵向载荷转移依据加速度、质心高和轴距，侧向载荷由二阶侧倾模型分配。轮胎单位法向载荷下的抓地能力随载荷增大而下降。底盘只影响轮荷和姿态，不给橡胶直接加成。</p></details>
+<details><summary>复算与适用范围</summary>
+<p>模拟使用 120 Hz 固定物理步长、相同托管转向和制动策略，每个项目独立发车。不同方案的建议入弯速度根据轮荷与气动条件计算，因此跑速并不相同。车库读取全组合基准，实时比赛按玩家输入重新积分。</p>
+<p>2014 耐久用本地 WE3X_2014_naijiu.lyt 桩位拟合，按 1.375 km × 16 圈运行，第 8 圈交接。托管按已完成圈能耗估算剩余里程，必要时降低目标速度保留电量。单圈和七圈练习为独立的 1.408 km 布局，不参与改装表计分。电池电量扣除实际净放电，比赛效率使用放电减 90% 回收。两者最多相差回收电量的 10%。效率参考用时沿用公开计时近似值。转向使用<a href="https://www.mathworks.com/help/vdynblks/ref/kinematicsteering.html">阿克曼几何</a>，轮胎参考<a href="https://www.mathworks.com/help/vdynblks/ref/fialawheel2dof.html">刷子模型的侧向饱和特性</a>，自定义简化四轮受力和短时延迟。虚拟模型未单独求解单体电压、逆变器结温、路面温度分布或精确悬架几何。</p>
+<p id="tests"></p><p>在源码目录中运行 <code>npm run bench</code> 生成完整基准，<code>npm test</code> 检验物理边界和抽样复算，<code>npm run build</code> 生成游戏与本表。模型改动后需更新基准才能发布。</p></details>
+<footer>仅用于 E70 模拟器内的方案比较。载荷、配电、轮胎和热状态均为简化模型。</footer></main>
+<script>/*REPORT*/</script></body></html>

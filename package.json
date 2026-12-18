@@ -1,0 +1,15 @@
+{
+  "name":"xingji-e70-season",
+  "version":"1.3.0",
+  "private":true,
+  "scripts":{
+    "bench":"node checks/grid.cjs",
+    "build":"node build.cjs",
+    "debug":"node build.cjs --debug",
+    "test":"node checks/run.cjs",
+    "test:phone":"node build.cjs --debug && node checks/phone.cjs 667x375 && node checks/phone.cjs 844x390 && node checks/phone.cjs 915x412 && node checks/endurance.cjs",
+    "test:cross":"node checks/browser-grid.cjs",
+    "test:browser":"npm run build && node checks/release.cjs && node checks/egress.cjs && node checks/compare.cjs dist/E70.html && node checks/report.cjs"
+  },
+  "devDependencies":{"three":"0.187.0","esbuild":"0.28.1","playwright":"1.62.1","qrcode-terminal":"0.12.0"}
+}
